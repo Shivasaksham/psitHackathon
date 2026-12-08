@@ -3,7 +3,7 @@ import crypto from "crypto";
 import mongoose from "mongoose";
 import Booking from "../models/Booking.js";
 import Transaction from "../models/Transaction.js";
-import razorpay from "../config/razorpay.js";
+import { getRazorpay, isRazorpayConfigured } from "../config/razorpay.js";
 
 export const verifyPayment = async (req, res) => {
   try {
@@ -20,6 +20,14 @@ export const verifyPayment = async (req, res) => {
         message: "Payment details are missing"
       });
     }
+
+    if (!isRazorpayConfigured()) {
+      return res.status(503).json({
+        success: false,
+        message: "Payment gateway is not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET on the server."
+      });
+    }
+    const razorpay = getRazorpay();
 
     // 2. Find transaction
     const transaction = await Transaction.findOne({

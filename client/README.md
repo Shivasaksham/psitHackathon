@@ -1,16 +1,28 @@
-# React + Vite
+# FestFlow frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The client is a React, TypeScript, and Vite application for the existing FestFlow API.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copy `.env.example` to `.env.local` and set `VITE_API_BASE_URL` if the API is not at `http://localhost:5000/api`.
+2. Install and start the frontend:
 
-## React Compiler
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Copy `server/.env.example` to `server/.env`, configure MongoDB/JWT, then add a matching Razorpay test-mode key ID and secret from your Razorpay Dashboard. Restart the backend after changing the environment.
+4. Start the backend separately from `server/` with `npm install` and `npm run dev`.
 
-## Expanding the ESLint configuration
+The backend currently allows browser requests from `http://localhost:5173`. The client uses bearer JWTs returned by the existing login/register endpoints and does not send cookies.
+Use a Razorpay test key ID (with the `rzp_test_` prefix) and its matching test secret. Never put the secret in a `VITE_` variable or share it in the browser.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API integration
+
+- Events are read from `GET /events`; filtering and search are performed in the browser because the API does not expose filter or pagination parameters.
+- Booking creation uses `POST /bookings`, which reserves the requested seats and creates the Razorpay order in the same backend operation.
+- The Razorpay checkout public key is read from the booking response. Payment signatures are sent to `POST /payments/verify`; the frontend never verifies or declares a successful payment by itself.
+- `GET /bookings/mine` is the protected endpoint added for the current user's booking history. Cancellation and refund operations are not available in the backend.
+
+Payment credentials belong only in the backend environment. Checkout requires valid server-side Razorpay configuration.
