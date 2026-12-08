@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
 import connectDB from "./config/db.js"
+import authRoutes from "./routes/authRoutes.js"
+import eventRoutes from "./routes/eventRoutes.js"
 
 dotenv.config();
 
@@ -19,7 +21,8 @@ app.use(cors({
 
 app.use(express.json());
 
-
+app.use("/api/auth",authRoutes);
+app.use("/api/events",eventRoutes);
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
