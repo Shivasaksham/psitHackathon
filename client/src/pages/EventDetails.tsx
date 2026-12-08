@@ -59,7 +59,7 @@ export function EventDetails() {
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: 'FestFlow',
+        name: 'IGNITIA',
         description: `${event.title} · ${quantity} ${quantity === 1 ? 'ticket' : 'tickets'}`,
         order_id: order.orderId,
         prefill: { name: user?.name ?? '', email: user?.email ?? '' },

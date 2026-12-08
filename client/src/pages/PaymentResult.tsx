@@ -55,7 +55,7 @@ export function PaymentResult({ success }: { success: boolean }) {
           <Link className="button button-dark" to="/bookings">{verifiedSuccess ? 'View my bookings' : 'Check booking status'} <ArrowRight size={17} /></Link>
           {!verifiedSuccess && <Link className="result-secondary" to="/events">Browse other events</Link>}
         </div>
-        <div className="result-security"><ShieldCheck size={15} />{verifiedSuccess ? 'Payment verified securely by FestFlow.' : 'Only the backend can confirm a payment.'}</div>
+        <div className="result-security"><ShieldCheck size={15} />{verifiedSuccess ? 'Payment verified securely by IGNITIA.' : 'Only the backend can confirm a payment.'}</div>
       </div>
     </section>
   )

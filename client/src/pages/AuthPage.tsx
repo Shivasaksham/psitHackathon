@@ -43,7 +43,7 @@ export function AuthPage() {
     <section className="auth-page page-container">
       <div className="auth-card">
         <Link className="auth-back" to="/events"><ArrowLeft size={15} /> Back to events</Link>
-        <div className="auth-brand"><span className="brand-mark"><CalendarDays size={19} /></span><span>festflow<span className="brand-period">.</span></span></div>
+        <div className="auth-brand"><span className="brand-mark"><CalendarDays size={19} /></span><span>IGNITIA<span className="brand-period">.</span></span></div>
         <div className="auth-heading">
           <div className="eyebrow">{isRegister ? 'MAKE YOURSELF AT HOME' : 'WELCOME BACK'}</div>
           <h1>{isRegister ? 'Good things start here.' : 'Your next plan awaits.'}</h1>

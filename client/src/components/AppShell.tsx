@@ -13,9 +13,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     <>
       <header className="site-header">
         <div className="nav-wrap">
-          <Link className="brand" to="/" onClick={closeMenu} aria-label="FestFlow home">
+          <Link className="brand" to="/" onClick={closeMenu} aria-label="IGNITIA home">
             <span className="brand-mark"><CalendarDays size={19} strokeWidth={2.5} /></span>
-            <span>festflow<span className="brand-period">.</span></span>
+            <span>IGNITIA<span className="brand-period">.</span></span>
           </Link>
           <button className="mobile-menu" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -45,12 +45,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="footer-inner">
           <Link className="brand footer-brand" to="/">
             <span className="brand-mark"><CalendarDays size={18} strokeWidth={2.5} /></span>
-            <span>festflow<span className="brand-period">.</span></span>
+            <span>IGNITIA<span className="brand-period">.</span></span>
           </Link>
           <p>Good things happen when we get together.</p>
           <div className="footer-links">
             <Link to="/events"><Ticket size={15} /> Browse events</Link>
-            <span>© {new Date().getFullYear()} FestFlow</span>
+            <span>© {new Date().getFullYear()} IGNITIA</span>
           </div>
         </div>
       </footer>
